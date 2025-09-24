@@ -15,7 +15,9 @@ public class Hangman {
         return secretWord;
     }
     public static void main(String[] args) {
-
+        Hangman game = new Hangman();
+        String word = game.getRandomWord();
+        System.out.println("Your secret word is: " + word);
 
     }
 }
