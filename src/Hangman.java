@@ -4,8 +4,10 @@ import java.util.ArrayList;
 
 
 public class Hangman {
-    ArrayList<String>Guess = new ArrayList<>()
+    ArrayList<String>Guess = new ArrayList<>();
+    Scanner scanner = new Scanner(System.in);
     int numbers;
+    int wrongLetter = 0;
     String[] Words = {"one", "two"};
 
     public Hangman(){
@@ -20,6 +22,10 @@ public class Hangman {
     }
 
     public String guessLetter(){
+        while( wrongLetter > 5 ){
+            System.out.println("Wrong letter try again");
+        }
+        return null;
 
     }
     public static void main(String[] args) {
