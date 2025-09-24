@@ -10,6 +10,7 @@ public class Hangman {
     int wrongLetter = 0;
     String[] Words = {"one", "two"};
 
+
     public Hangman(){
         numbers = 2;
         System.out.println("Welcome to Hangman");
@@ -31,7 +32,14 @@ public class Hangman {
     public static void main(String[] args) {
         Hangman game = new Hangman();
         String word = game.getRandomWord();
-        System.out.println("Your secret word is: " + word);
+        int length = word.length();
+        char[] maskedWord = new char[length];
+        for (int i = 0; i< length; i++){
+            maskedWord[i] = '*';
+        }
+        System.out.println("Your secret word is: " + new String(maskedWord));
+
+
 
     }
 }
