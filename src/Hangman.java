@@ -10,13 +10,14 @@ public class Hangman {
     int numbers;
     int wrongLetter = 0;
 
-    String[] Words = {"one", "two", "goku", "luffy","samurai"};
+    String[] Words = {"Ichigo", "Naruto", "goku", "luffy","AfroSamurai"};
 
 
 
     public Hangman(){
         numbers = Words.length;
         System.out.println("Welcome to Hangman");
+        System.out.println("chose a version to play Food, Shows, Games");
 
     }
 
