@@ -7,23 +7,33 @@ public class Hangman {
     ArrayList<String>Guess = new ArrayList<>();
     static Scanner scanner = new Scanner(System.in);
     static char userName;
+    int selection;
     int numbers;
     int wrongLetter = 0;
 
-    String[] Words = {"Ichigo", "Naruto", "goku", "luffy","AfroSamurai"};
+    String[] ShowWords = {"ichigo", "naruto", "goku", "luffy","AfroSamurai"};
+    String[] FoodWords = {"Bacon","eggs","Grits","Sausage"};
+    String[] gameWords = {"Budokai tenkaichi"};
 
 
 
     public Hangman(){
-        numbers = Words.length;
+        numbers = ShowWords.length;
         System.out.println("Welcome to Hangman");
         System.out.println("chose a version to play Food, Shows, Games");
+        selection = scanner.nextInt();
+        if (selection == 1 ){
+            System.out.println("one");
+        }
+        else if (selection == 2 ){
+            System.out.println("2");
+        }
 
     }
 
     public String getRandomWord(){
         Random rand = new Random();
-        String secretWord = Words[rand.nextInt(numbers)];
+        String secretWord = ShowWords[rand.nextInt(numbers)];
         return secretWord;
     }
 
