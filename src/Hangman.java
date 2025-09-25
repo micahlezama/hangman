@@ -40,24 +40,30 @@ public class Hangman {
         for (int i = 0; i< length; i++){
             maskedWord[i] = '*';
         }
-        System.out.println("Your secret word is: " + new String(maskedWord));
-        System.out.println("Enter a letter:");
-        userName = scanner.next().charAt(0);
-        boolean correctLetter = false;
 
-        for (int i = 0; i < word.length(); i++) {
-            if (word.charAt(i) == userName) {
-                maskedWord[i] = userName;
-                correctLetter = true;
+        while (wrongLetter < 6 && new String(maskedWord).contains("*")) {
+            // show masked word
+            System.out.println("Word so far: " + new String(maskedWord));
+
+            // ask for a letter
+            System.out.println("Enter a letter:");
+            userName = scanner.next().charAt(0);
+            boolean correctLetter = false; // reset for each guess
+
+            // loop through the word
+            for (int i = 0; i < word.length(); i++) {
+                if (word.charAt(i) == userName) {
+                    maskedWord[i] = userName;  // reveal correct letter
+                    correctLetter = true;
+                }
+            }
+
+            // after checking the whole word
+            if (!correctLetter) {
+                wrongLetter++;
+                System.out.println("Letter not in the word");
             }
         }
-
-        if (!correctLetter) {
-            wrongLetter++;
-            System.out.println("letter not in");
-        }
-
-
 
 
     }
