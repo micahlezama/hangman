@@ -10,12 +10,14 @@ public class Hangman {
     int numbers;
     int wrongLetter = 0;
 
-    String[] Words = {"one", "two"};
+    String[] Words = {"one", "two", "goku", "luffy","samurai"};
+
 
 
     public Hangman(){
-        numbers = 2;
+        numbers = Words.length;
         System.out.println("Welcome to Hangman");
+
     }
 
     public String getRandomWord(){
@@ -61,8 +63,13 @@ public class Hangman {
             // after checking the whole word
             if (!correctLetter) {
                 wrongLetter++;
-                System.out.println("Letter not in the word");
+                System.out.println("incorrect");
+                System.out.println("you have " + wrongLetter + " wrong letters at 6 you lose" );
             }
+            if (!new String(maskedWord).contains("*")) {
+                System.out.println("You missed the word " + wrongLetter + " times");
+            }
+
         }
 
 
