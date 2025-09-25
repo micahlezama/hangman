@@ -14,26 +14,33 @@ public class Hangman {
     String[] ShowWords = {"ichigo", "naruto", "goku", "luffy","AfroSamurai"};
     String[] FoodWords = {"Bacon","eggs","Grits","Sausage"};
     String[] gameWords = {"Budokai tenkaichi"};
+    String[] Words;
 
 
 
     public Hangman(){
-        numbers = ShowWords.length;
+
         System.out.println("Welcome to Hangman");
-        System.out.println("chose a version to play Food, Shows, Games");
+        System.out.println("chose a version to play Food, Shows, Games \n1 for food 2 for shows 3 for games ");
         selection = scanner.nextInt();
         if (selection == 1 ){
-            System.out.println("one");
+            Words = FoodWords;
         }
         else if (selection == 2 ){
-            System.out.println("2");
+            Words = ShowWords;
         }
+
+        else if (selection == 3 ){
+            Words = gameWords;
+
+        }
+        numbers = Words.length;
 
     }
 
     public String getRandomWord(){
         Random rand = new Random();
-        String secretWord = ShowWords[rand.nextInt(numbers)];
+        String secretWord = Words[rand.nextInt(numbers)];
         return secretWord;
     }
 
