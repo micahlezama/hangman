@@ -13,14 +13,16 @@ public class Hangman {
 
     String[] ShowWords = {"ichigo", "naruto", "goku", "luffy","AfroSamurai"};
     String[] FoodWords = {"Bacon","eggs","Grits","Sausage"};
-    String[] gameWords = {"Budokai tenkaichi"};
+    String[] gameWords = {"Budokaitenkaichi"};
     String[] Words;
+
 
 
 
     public Hangman(){
 
         System.out.println("Welcome to Hangman");
+        System.out.println(FoodWords);
         System.out.println("chose a version to play Food, Shows, Games \n1 for food 2 for shows 3 for games ");
         selection = scanner.nextInt();
         if (selection == 1 ){
@@ -53,6 +55,7 @@ public class Hangman {
     }
     public static void main(String[] args) {
         Hangman game = new Hangman();
+
         String word = game.getRandomWord();
         int length = word.length();
         char[] maskedWord = new char[length];
