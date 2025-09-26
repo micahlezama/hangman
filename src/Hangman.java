@@ -1,43 +1,50 @@
+import java.io.File;
 import  java.util.Random;
 import java.util.Scanner;
 import java.util.ArrayList;
 
 
 public class Hangman {
-    ArrayList<String>Guess = new ArrayList<>();
+    ArrayList<String> Guess = new ArrayList<>();
     static Scanner scanner = new Scanner(System.in);
     static char userName;
     int selection;
     int numbers;
     int wrongLetter = 0;
 
-    String[] ShowWords = {"ichigo", "naruto", "goku", "luffy","AfroSamurai"};
-    String[] FoodWords = {"Bacon","eggs","Grits","Sausage"};
-    String[] gameWords = {"Budokaitenkaichi"};
     String[] Words;
 
-
-
-
-    public Hangman(){
-
+    public Hangman() {
         System.out.println("Welcome to Hangman");
-        System.out.println(FoodWords);
-        System.out.println("chose a version to play Food, Shows, Games \n1 for food 2 for shows 3 for games ");
+        System.out.println("Choose a version to play: \n1 for food \n2 for shows \n3 for games");
         selection = scanner.nextInt();
-        if (selection == 1 ){
-            Words = FoodWords;
-        }
-        else if (selection == 2 ){
-            Words = ShowWords;
+
+        ArrayList<String> words = new ArrayList<>();
+
+        try {
+            File file = null;
+
+            if (selection == 1) {
+                file = new File("src/foods.txt");
+            } else if (selection == 2) {
+                file = new File("src/shows.txt");
+            } else if (selection == 3) {
+                file = new File("src/games.txt");
+            }
+
+            if (file != null) {
+                Scanner fileScanner = new Scanner(file);
+                while (fileScanner.hasNextLine()) {
+                    words.add(fileScanner.nextLine().trim());
+                }
+                fileScanner.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Error reading file: " + e.getMessage());
         }
 
-        else if (selection == 3 ){
-            Words = gameWords;
-
-        }
+        Words = words.toArray(new String[0]);
         numbers = Words.length;
-
     }
 
     public String getRandomWord(){
@@ -65,23 +72,23 @@ public class Hangman {
         }
 
         while (wrongLetter < 6 && new String(maskedWord).contains("*")) {
-            // show masked word
+
             System.out.println("Word so far: " + new String(maskedWord));
 
-            // ask for a letter
+
             System.out.println("Enter a letter:");
             userName = scanner.next().charAt(0);
             boolean correctLetter = false; // reset for each guess
 
-            // loop through the word
+
             for (int i = 0; i < word.length(); i++) {
                 if (word.charAt(i) == userName) {
-                    maskedWord[i] = userName;  // reveal correct letter
+                    maskedWord[i] = userName;
                     correctLetter = true;
                 }
             }
 
-            // after checking the whole word
+
             if (!correctLetter) {
                 wrongLetter++;
                 System.out.println("incorrect");
